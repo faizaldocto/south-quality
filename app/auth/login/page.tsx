@@ -7,11 +7,12 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
-export default function LoginPage({
+export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: { callbackUrl?: string; error?: string };
+  searchParams: Promise<{ callbackUrl?: string; error?: string }>;
 }) {
+  const params = await searchParams;
   return (
     <div className="min-h-screen bg-[#F8F3EB] flex items-center justify-center p-4">
       <div className="w-full max-w-md">
@@ -36,19 +37,19 @@ export default function LoginPage({
             Admin and customer access
           </p>
 
-          {searchParams.error && (
+          {params.error && (
             <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-sm text-red-700">
-              {searchParams.error === "CredentialsSignin"
+              {params.error === "CredentialsSignin"
                 ? "Invalid email or password. Please try again."
                 : "An error occurred. Please try again."}
             </div>
           )}
 
-          <LoginForm callbackUrl={searchParams.callbackUrl} />
+          <LoginForm callbackUrl={params.callbackUrl} />
 
           <div className="mt-6 text-center">
             <p className="text-sm text-[#77736B]">
-              Don't have an account?{" "}
+              Don&apos;t have an account?{" "}
               <Link
                 href="/auth/register"
                 className="text-[#203B29] font-medium hover:text-[#B88753] transition-colors"

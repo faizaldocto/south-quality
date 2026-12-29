@@ -168,7 +168,7 @@ export default async function AdminDashboard() {
           Welcome back, {session?.user?.name || "Admin"}
         </h1>
         <p className="text-sm text-[#77736B] mt-1">
-          Here's what's happening with South Quality Cane Furniture today.
+          Here&apos;s what&apos;s happening with South Quality Cane Furniture today.
         </p>
       </div>
 

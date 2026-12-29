@@ -70,7 +70,7 @@ export default function ReturnsPage() {
               </li>
               <li className="flex gap-3">
                 <span className="bg-forest-700 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">3</span>
-                <span>If approved, we'll arrange pickup or ask you to ship the item back (we cover return shipping for defective items).</span>
+                <span>If approved, we&apos;ll arrange pickup or ask you to ship the item back (we cover return shipping for defective items).</span>
               </li>
               <li className="flex gap-3">
                 <span className="bg-forest-700 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">4</span>
