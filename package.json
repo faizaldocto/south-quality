@@ -6,7 +6,7 @@
         "dev": "next dev --turbopack",
         "start": "next start",
         "lint": "eslint",
-        "build": "next build",
+        "build": "prisma generate --config prisma7.config.ts && next build",
         "type-check": "tsc --noEmit",
         "db:generate": "prisma generate",
         "db:migrate": "prisma migrate dev",
