@@ -6,7 +6,20 @@ const globalForPrisma = globalThis as unknown as {
 };
 
 function createPrismaClient() {
-  const adapter = new PrismaMariaDb(process.env.DATABASE_URL!);
+  const rawUrl = (process.env.DATABASE_URL || "").replace(/^["']|["']$/g, "").trim();
+  const parsed = new URL(rawUrl);
+
+  const adapter = new PrismaMariaDb({
+    host: parsed.hostname,
+    port: Number(parsed.port || 3306),
+    user: decodeURIComponent(parsed.username),
+    password: decodeURIComponent(parsed.password),
+    database: parsed.pathname.replace(/^\//, ""),
+    connectionLimit: 2,
+    connectTimeout: 10000,
+    acquireTimeout: 10000,
+  });
+
   return new PrismaClient({
     adapter,
     log:
@@ -17,9 +30,6 @@ function createPrismaClient() {
 }
 
 export const prisma = globalForPrisma.prisma ?? createPrismaClient();
-
-if (process.env.NODE_ENV !== "production") {
-  globalForPrisma.prisma = prisma;
-}
+globalForPrisma.prisma = prisma;
 
 export const db = prisma;

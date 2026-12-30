@@ -129,29 +129,41 @@ const TESTIMONIALS = [
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [carouselSettings, rawCarouselProducts] = await Promise.all([
-    db.siteSetting.findMany({
-      where: {
-        key: { in: ["homepage.carouselEnabled", "homepage.carouselTitle"] },
-      },
-    }),
-    db.product.findMany({
-      where: {
-        status: "ACTIVE",
-        showOnHomepage: true,
-      },
-      include: {
-        images: { where: { isMain: true }, take: 1 },
-        category: { select: { name: true, slug: true } },
-      },
-      orderBy: [
-        { isFeatured: "desc" },
-        { isBestSeller: "desc" },
-        { updatedAt: "desc" },
-      ],
-      take: 12,
-    }),
-  ]);
+  let carouselSettings: { key: string; value: unknown }[] = [];
+  let rawCarouselProducts: Awaited<ReturnType<typeof db.product.findMany<{
+    include: {
+      images: { where: { isMain: true }; take: 1 };
+      category: { select: { name: true; slug: true } };
+    };
+  }>>> = [];
+
+  try {
+    [carouselSettings, rawCarouselProducts] = await Promise.all([
+      db.siteSetting.findMany({
+        where: {
+          key: { in: ["homepage.carouselEnabled", "homepage.carouselTitle"] },
+        },
+      }),
+      db.product.findMany({
+        where: {
+          status: "ACTIVE",
+          showOnHomepage: true,
+        },
+        include: {
+          images: { where: { isMain: true }, take: 1 },
+          category: { select: { name: true, slug: true } },
+        },
+        orderBy: [
+          { isFeatured: "desc" },
+          { isBestSeller: "desc" },
+          { updatedAt: "desc" },
+        ],
+        take: 12,
+      }),
+    ]);
+  } catch (err) {
+    console.error("Homepage DB fetch error:", err);
+  }
 
   const settingsMap = Object.fromEntries(
     carouselSettings.map((s) => [s.key, s.value])

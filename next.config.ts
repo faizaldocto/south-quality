@@ -57,7 +57,7 @@ const nextConfig: NextConfig = {
   // Experimental features
   experimental: {
     serverActions: {
-      allowedOrigins: ["localhost:3000"],
+      allowedOrigins: ["localhost:3000", "south-quality.netlify.app"],
     },
   },
 };
